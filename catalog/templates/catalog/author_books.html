@@ -1,0 +1,82 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<!-- Modern Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb bg-light p-3 rounded-3 shadow-sm">
+        <li class="breadcrumb-item"><a href="{% url 'author_list' %}" class="text-decoration-none text-primary fw-bold">Authors</a></li>
+        <li class="breadcrumb-item active text-muted" aria-current="page">{{ author.name }}</li>
+    </ol>
+</nav>
+
+<!-- Author Hero Section -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="p-5 text-white bg-dark rounded-4 shadow-lg position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+            <div class="position-relative z-index-1">
+                <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill fw-bold">Author Profile</span>
+                <h1 class="display-4 fw-bold mb-2">{{ author.name }}</h1>
+                <p class="lead mb-0 opacity-75">
+                    <i class="bi bi-envelope me-2"></i> {{ author.email }} | 
+                    <i class="bi bi-telephone me-2"></i> {{ author.phone }}
+                </p>
+            </div>
+            <!-- Decorative circle behind text -->
+            <div class="position-absolute bg-white opacity-10 rounded-circle" style="width: 300px; height: 300px; top: -100px; right: -50px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Books Section -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold text-dark border-start border-primary border-4 ps-3">Published Titles</h3>
+    <span class="badge bg-primary rounded-pill">{{ books.count }} Books</span>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm modern-book-card">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h4 class="card-title fw-bold text-dark mb-0">{{ book.title }}</h4>
+                    <div class="dropdown">
+                   
+
+                    </div>
+                </div>
+                <p class="card-text text-secondary lh-base mb-0">
+                    {{ book.summary }}
+                </p>
+            </div>
+        
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-5 bg-white rounded-4 border border-dashed shadow-sm">
+            <div class="display-1 text-muted mb-3"><i class="bi bi-journal-x"></i></div>
+            <h4 class="text-muted">No books found for this author.</h4>
+            <p class="text-secondary">Start by adding a new title to their collection.</p>
+            <a href="{% url 'add_book' %}" class="btn btn-primary rounded-pill px-4 mt-2">+ Add Book</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Extra Styling -->
+<style>
+    .modern-book-card {
+        transition: all 0.3s ease;
+        border-left: 0px solid #0d6efd !important;
+    }
+    .modern-book-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,0.08) !important;
+        border-left: 5px solid #0d6efd !important;
+    }
+    .border-dashed {
+        border: 2px dashed #dee2e6 !important;
+    }
+</style>
+{% endblock %}

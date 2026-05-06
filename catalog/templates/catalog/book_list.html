@@ -1,0 +1,27 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Available Titles</h2>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 p-3">
+            <div class="card-body">
+                <h5 class="card-title fw-bold text-dark">{{ book.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">By {{ book.author.name }}</h6>
+                <p class="card-text text-secondary">{{ book.summary|truncatewords:20 }}</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">The library is currently empty. Start by adding a book!</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

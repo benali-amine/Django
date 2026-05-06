@@ -1,0 +1,20 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Our Authors</h2>
+<div class="row">
+    {% for author in authors %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title fw-bold">{{ author.name }}</h5>
+                <p class="small text-muted mb-1">📞 {{ author.phone|default:"No Phone" }}</p>
+                <p class="small text-muted mb-3">✉️ {{ author.email|default:"No Email" }}</p>
+                
+                <a href="{% url 'author_books' author.id %}" class="btn btn-sm btn-outline-primary">View Books</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
